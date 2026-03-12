@@ -1,24 +1,31 @@
-public class PalindromeCheckerApp {
+class PalindromeChecker {
 
-    public static void main(String[] args) {
-
-        String text = "Madam Im Adam";
-
-        // normalize string (remove spaces and convert to lowercase)
-        text = text.replaceAll("\\s+", "").toLowerCase();
+    // method to check palindrome
+    boolean checkPalindrome(String word) {
 
         String reversed = "";
 
         // reverse the string
-        for (int i = text.length() - 1; i >= 0; i--) {
-            reversed = reversed + text.charAt(i);
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed = reversed + word.charAt(i);
         }
 
-        // compare
-        if (text.equals(reversed)) {
-            System.out.println("It is a Palindrome");
+        // compare strings
+        return word.equals(reversed);
+    }
+}
+
+public class PalindromeCheckerApp {
+
+    public static void main(String[] args) {
+
+        PalindromeChecker checker = new PalindromeChecker();
+        String word = "level";
+
+        if (checker.checkPalindrome(word)) {
+            System.out.println(word + " is a Palindrome");
         } else {
-            System.out.println("It is not a Palindrome");
+            System.out.println(word + " is not a Palindrome");
         }
     }
 }
