@@ -1,26 +1,68 @@
-class PalindromeChecker {
+import java.util.*;
 
-    // method to check palindrome
-    boolean checkPalindrome(String word) {
+// Strategy Interface
+interface PalindromeStrategy {
+    boolean check(String word);
+}
 
-        String reversed = "";
+// Stack Strategy
+class StackStrategy implements PalindromeStrategy {
+    public boolean check(String word) {
+        Stack<Character> stack = new Stack<>();
 
-        // reverse the string
-        for (int i = word.length() - 1; i >= 0; i--) {
-            reversed = reversed + word.charAt(i);
+        for (char c : word.toCharArray()) {
+            stack.push(c);
         }
 
-        // compare strings
+        String reversed = "";
+        while (!stack.isEmpty()) {
+            reversed += stack.pop();
+        }
+
         return word.equals(reversed);
     }
 }
 
-public class PalindromeCheckerApp {
+// Deque Strategy
+class DequeStrategy implements PalindromeStrategy {
+    public boolean check(String word) {
+        Deque<Character> deque = new LinkedList<>();
 
+        for (char c : word.toCharArray()) {
+            deque.addLast(c);
+        }
+
+        while (deque.size() > 1) {
+            if (!deque.removeFirst().equals(deque.removeLast())) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+// Context Class
+class PalindromeChecker {
+    private PalindromeStrategy strategy;
+
+    public PalindromeChecker(PalindromeStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public boolean checkPalindrome(String word) {
+        return strategy.check(word);
+    }
+}
+
+// Main Class
+public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
-        PalindromeChecker checker = new PalindromeChecker();
         String word = "level";
+
+        // choose strategy at runtime
+        PalindromeChecker checker = new PalindromeChecker(new StackStrategy());
+        // PalindromeChecker checker = new PalindromeChecker(new DequeStrategy());
 
         if (checker.checkPalindrome(word)) {
             System.out.println(word + " is a Palindrome");
