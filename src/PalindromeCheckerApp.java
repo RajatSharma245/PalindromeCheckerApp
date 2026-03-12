@@ -1,73 +1,44 @@
-import java.util.*;
+public class PalindromeCheckerApp {
 
-// Strategy Interface
-interface PalindromeStrategy {
-    boolean check(String word);
-}
-
-// Stack Strategy
-class StackStrategy implements PalindromeStrategy {
-    public boolean check(String word) {
-        Stack<Character> stack = new Stack<>();
-
-        for (char c : word.toCharArray()) {
-            stack.push(c);
-        }
-
+    // Method 1: Reverse String
+    static boolean reverseMethod(String word) {
         String reversed = "";
-        while (!stack.isEmpty()) {
-            reversed += stack.pop();
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed = reversed + word.charAt(i);
         }
-
         return word.equals(reversed);
     }
-}
 
-// Deque Strategy
-class DequeStrategy implements PalindromeStrategy {
-    public boolean check(String word) {
-        Deque<Character> deque = new LinkedList<>();
+    // Method 2: Two Pointer
+    static boolean twoPointerMethod(String word) {
+        int start = 0;
+        int end = word.length() - 1;
 
-        for (char c : word.toCharArray()) {
-            deque.addLast(c);
-        }
-
-        while (deque.size() > 1) {
-            if (!deque.removeFirst().equals(deque.removeLast())) {
+        while (start < end) {
+            if (word.charAt(start) != word.charAt(end)) {
                 return false;
             }
+            start++;
+            end--;
         }
         return true;
     }
-}
 
-// Context Class
-class PalindromeChecker {
-    private PalindromeStrategy strategy;
-
-    public PalindromeChecker(PalindromeStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    public boolean checkPalindrome(String word) {
-        return strategy.check(word);
-    }
-}
-
-// Main Class
-public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
-        String word = "level";
+        String word = "racecar";
 
-        // choose strategy at runtime
-        PalindromeChecker checker = new PalindromeChecker(new StackStrategy());
-        // PalindromeChecker checker = new PalindromeChecker(new DequeStrategy());
+        // Measure reverse method
+        long start1 = System.nanoTime();
+        reverseMethod(word);
+        long end1 = System.nanoTime();
 
-        if (checker.checkPalindrome(word)) {
-            System.out.println(word + " is a Palindrome");
-        } else {
-            System.out.println(word + " is not a Palindrome");
-        }
+        // Measure two pointer method
+        long start2 = System.nanoTime();
+        twoPointerMethod(word);
+        long end2 = System.nanoTime();
+
+        System.out.println("Reverse Method Time: " + (end1 - start1) + " ns");
+        System.out.println("Two Pointer Method Time: " + (end2 - start2) + " ns");
     }
 }
