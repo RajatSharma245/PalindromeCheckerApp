@@ -1,64 +1,27 @@
-class Node {
-    char data;
-    Node next;
-
-    Node(char data) {
-        this.data = data;
-        this.next = null;
-    }
-}
-
 public class PalindromeCheckerApp {
+
+    // recursive method
+    static boolean isPalindrome(String word, int start, int end) {
+
+        // base condition
+        if (start >= end) {
+            return true;
+        }
+
+        // compare characters
+        if (word.charAt(start) != word.charAt(end)) {
+            return false;
+        }
+
+        // recursive call
+        return isPalindrome(word, start + 1, end - 1);
+    }
 
     public static void main(String[] args) {
 
-        String word = "madam";
+        String word = "racecar";
 
-        // convert string to linked list
-        Node head = new Node(word.charAt(0));
-        Node current = head;
-
-        for (int i = 1; i < word.length(); i++) {
-            current.next = new Node(word.charAt(i));
-            current = current.next;
-        }
-
-        // find middle using fast and slow pointers
-        Node slow = head;
-        Node fast = head;
-
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        // reverse second half
-        Node prev = null;
-        Node next = null;
-
-        while (slow != null) {
-            next = slow.next;
-            slow.next = prev;
-            prev = slow;
-            slow = next;
-        }
-
-        // compare first half and reversed second half
-        Node first = head;
-        Node second = prev;
-        boolean isPalindrome = true;
-
-        while (second != null) {
-            if (first.data != second.data) {
-                isPalindrome = false;
-                break;
-            }
-            first = first.next;
-            second = second.next;
-        }
-
-        // print result
-        if (isPalindrome) {
+        if (isPalindrome(word, 0, word.length() - 1)) {
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is not a Palindrome");
